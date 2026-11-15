@@ -2,7 +2,6 @@ package alehee.esterownik.Validators;
 
 import java.util.List;
 
-import org.javatuples.Pair;
 import org.javatuples.Triplet;
 
 public final class EnvValidator {

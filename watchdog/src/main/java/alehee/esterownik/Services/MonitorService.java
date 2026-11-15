@@ -1,20 +1,25 @@
 package alehee.esterownik.Services;
 
 import alehee.esterownik.Models.Options.MonitorOptions;
+import alehee.esterownik.Services.Intefraces.IFurnaceConnector;
 import alehee.esterownik.Services.Intefraces.IMonitor;
+import alehee.esterownik.Services.Intefraces.INotifier;
 
 public class MonitorService implements IMonitor {
-    private static MonitorService instance;
-    private MonitorOptions options;
+    private IFurnaceConnector _connector;
+    private INotifier _notifier;
+    private MonitorOptions _options;
 
-    private MonitorService() {
-        // TODO
+    public MonitorService(IFurnaceConnector connector, INotifier notifier) {
+        this._connector = connector;
+        this._notifier = notifier;
+
+        this._options = new MonitorOptions();
+        this._options.loadFurnaceTempRange();
+        this._options.loadExhaustTempRange();
     }
 
-    public static MonitorService getInstance() {
-        if (instance == null) {
-            instance = new MonitorService();
-        }
-        return instance;
+    public void monitor() {
+        // Implement monitoring logic here
     }
 }

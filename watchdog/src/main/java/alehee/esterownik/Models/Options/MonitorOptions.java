@@ -1,29 +1,34 @@
 package alehee.esterownik.Models.Options;
 
-import org.javatuples.Pair;
+import alehee.esterownik.Models.Helpers.AttributeRange;
+import alehee.esterownik.Validators.DoubleValidator;
 
 public class MonitorOptions {
-    private Pair<Double, Double> exhaustTempRange;
-    private Pair<Double, Double> furnaceTempRange;
+    private AttributeRange exhaustTempRange;
+    private AttributeRange furnaceTempRange;
 
     public MonitorOptions() {
-        this.exhaustTempRange = null;
-        this.furnaceTempRange = null;
+        this.exhaustTempRange = new AttributeRange(null, null);
+        this.furnaceTempRange = new AttributeRange(null, null);
     }
 
-    public Pair<Double, Double> getExhaustTempRange() {
+    public void loadFurnaceTempRange() {
+        Double low = DoubleValidator.TryParse(System.getenv("FURNACE_TEMP_LOW"));
+        Double high = DoubleValidator.TryParse(System.getenv("FURNACE_TEMP_HIGH"));
+        this.furnaceTempRange = new AttributeRange(low, high);
+    }
+
+    public void loadExhaustTempRange() {
+        Double low = DoubleValidator.TryParse(System.getenv("FURNACE_EXHAUST_TEMP_LOW"));
+        Double high = DoubleValidator.TryParse(System.getenv("FURNACE_EXHAUST_TEMP_HIGH"));
+        this.exhaustTempRange = new AttributeRange(low, high);
+    }
+
+    public AttributeRange getExhaustTempRange() {
         return exhaustTempRange;
     }
 
-    public void setExhaustTempRange(Pair<Double, Double> exhaustTempRange) {
-        this.exhaustTempRange = exhaustTempRange;
-    }
-
-    public Pair<Double, Double> getFurnaceTempRange() {
+    public AttributeRange getFurnaceTempRange() {
         return furnaceTempRange;
-    }
-
-    public void setFurnaceTempRange(Pair<Double, Double> furnaceTempRange) {
-        this.furnaceTempRange = furnaceTempRange;
     }
 }
