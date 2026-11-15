@@ -3,24 +3,36 @@ package alehee.esterownik.Validators;
 import java.util.List;
 
 import org.javatuples.Pair;
+import org.javatuples.Triplet;
 
 public final class EnvValidator {
-    private static final List<Pair<String, Class<?>>> envVars = List.of(
-            Pair.with("FURNACE_IP", String.class),
-            Pair.with("FURNACE_USERNAME", String.class),
-            Pair.with("FURNACE_PASSWORD", String.class),
-            Pair.with("FURNACE_EXHAUST_TEMP_LOW", Double.class)
+
+    // Triplet: var name, type, is required
+    private static final List<Triplet<String, Class<?>, Boolean>> envVars = List.of(
+            Triplet.with("FURNACE_IP", String.class, true),
+            Triplet.with("FURNACE_USERNAME", String.class, true),
+            Triplet.with("FURNACE_PASSWORD", String.class, true),
+
+            Triplet.with("FURNACE_TEMP_LOW", Double.class, false),
+            Triplet.with("FURNACE_TEMP_HIGH", Double.class, false),
+            Triplet.with("FURNACE_EXHAUST_TEMP_LOW", Double.class, false),
+            Triplet.with("FURNACE_EXHAUST_TEMP_HIGH", Double.class, false)
     );
 
     public static boolean validate() {
         boolean valid = true;
 
-        for (Pair<String, Class<?>> envVar : envVars) {
+        for (Triplet<String, Class<?>, Boolean> envVar : envVars) {
             String name = envVar.getValue0();
             Class<?> type = envVar.getValue1();
             String value = System.getenv(name);
 
-            if (value == null || value.isBlank()) {
+            // Not required and empty
+            if (!envVar.getValue2() && (value == null || value.isBlank())) {
+                continue;
+            }
+
+            if (envVar.getValue2() && (value == null || value.isBlank())) {
                 System.out.println(name + " is not set");
                 valid = false;
                 continue;
