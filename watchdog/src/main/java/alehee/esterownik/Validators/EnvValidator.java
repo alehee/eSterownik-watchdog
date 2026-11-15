@@ -15,7 +15,9 @@ public final class EnvValidator {
             Triplet.with("FURNACE_TEMP_LOW", Double.class, false),
             Triplet.with("FURNACE_TEMP_HIGH", Double.class, false),
             Triplet.with("FURNACE_EXHAUST_TEMP_LOW", Double.class, false),
-            Triplet.with("FURNACE_EXHAUST_TEMP_HIGH", Double.class, false)
+            Triplet.with("FURNACE_EXHAUST_TEMP_HIGH", Double.class, false),
+
+            Triplet.with("NTFY_TOPIC", String.class, false)
     );
 
     public static boolean validate() {
