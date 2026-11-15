@@ -34,4 +34,11 @@ public class FurnaceConnectorResponse {
     public String toString() {
         return "furnaceTemperature=" + furnaceTemperature + ", exhaustTemperature=" + exhaustTemperature;
     }
+
+    public String toString(String languageCode) {
+        if (languageCode.equals("pl")) {
+            return "Kocioł:"+furnaceTemperature+"°C, Spaliny:"+exhaustTemperature+"°C";
+        }
+        return "Furnace:"+furnaceTemperature+"°C, Exhaust:"+exhaustTemperature+"°C";
+    }
 }

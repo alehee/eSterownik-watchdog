@@ -6,6 +6,10 @@ import alehee.esterownik.Services.MonitorService;
 import alehee.esterownik.Services.NtfyService;
 import alehee.esterownik.Validators.EnvValidator;
 
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println(" ===============================");
@@ -21,6 +25,16 @@ public class Main {
                 new NtfyService()
         );
 
-        monitor.monitor();
+        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        Runtime.getRuntime().addShutdownHook(new Thread(scheduler::shutdown));
+
+        scheduler.scheduleWithFixedDelay(() -> {
+            try {
+                monitor.monitor();
+            } catch (Exception e) {
+                System.err.println("Monitor execution failed:");
+                e.printStackTrace();
+            }
+        }, 0, 5, TimeUnit.MINUTES);
     }
 }

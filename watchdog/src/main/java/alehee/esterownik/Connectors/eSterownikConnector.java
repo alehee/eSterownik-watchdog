@@ -11,6 +11,7 @@ import okhttp3.Response;
 
 
 public final class eSterownikConnector implements IFurnaceConnector {
+    private static final OkHttpClient CLIENT = new OkHttpClient();
     private static eSterownikConnector _instance;
     private eSterownikOptions _options;
 
@@ -33,7 +34,6 @@ public final class eSterownikConnector implements IFurnaceConnector {
 
     @Override
     public FurnaceConnectorResponse getResponse() {
-        OkHttpClient client = new OkHttpClient();
         String credentials = Credentials.basic(_options.getUsername(), _options.getPassword());
 
         String REQUEST_GET_DATA = "getregister.cgi?device=0&tkot_value&tcwu_value&tsp_value";
@@ -44,16 +44,12 @@ public final class eSterownikConnector implements IFurnaceConnector {
                 .header("Authorization", credentials)
                 .build();
 
-        FurnaceConnectorResponse result = null;
-
-        try {
-            Response response = client.newCall(request).execute();
-            result = XmlParserService.XmlToESterownikResponse(response.body().string());
+        try (Response response = CLIENT.newCall(request).execute()) {
+            return XmlParserService.XmlToESterownikResponse(response.body().string());
         } catch (Exception e) {
             // TODO add proper logging
             e.printStackTrace();
+            return null;
         }
-
-        return result;
     }
 }

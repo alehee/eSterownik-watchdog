@@ -8,7 +8,7 @@ public class NtfyService implements INotifier {
     public NtfyService() {
         this.topic = System.getenv("NTFY_TOPIC");
 
-        if (topic == null || topic.trim().equals("")) {
+        if (topic == null || topic.trim().isEmpty()) {
             this.topic = null;
             System.out.println(" -> NtfyService: NTFY_TOPIC is not set. Skipping NTFY_SERVICE.");
         }
@@ -19,6 +19,6 @@ public class NtfyService implements INotifier {
 
     @Override
     public void notify(String message) {
-        System.out.println(message);
+        System.out.println(" -> NtfyService:message: " + message);
     }
 }

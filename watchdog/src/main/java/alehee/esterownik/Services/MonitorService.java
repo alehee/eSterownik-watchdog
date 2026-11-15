@@ -7,10 +7,12 @@ import alehee.esterownik.Services.Intefraces.IMonitor;
 import alehee.esterownik.Services.Intefraces.INotifier;
 import alehee.esterownik.Validators.AttributeRangeValidator;
 
+import java.time.Instant;
+
 public class MonitorService implements IMonitor {
-    private IFurnaceConnector _connector;
-    private INotifier _notifier;
-    private MonitorOptions _options;
+    private final IFurnaceConnector _connector;
+    private final INotifier _notifier;
+    private final MonitorOptions _options;
 
     public MonitorService(IFurnaceConnector connector, INotifier notifier) {
         this._connector = connector;
@@ -22,26 +24,26 @@ public class MonitorService implements IMonitor {
     }
 
     public void monitor() {
+        System.out.println(" -> Monitor:start: " + Instant.now().toString());
+
         FurnaceConnectorResponse response = _connector.getResponse();
-        System.out.println("Furnace connector response: " + response);
 
-        checkFurnaceTemp(response.getFurnaceTemperature());
-        checkExhaustTemp(response.getExhaustTemperature());
-    }
-
-    private void checkFurnaceTemp(Double value) {
-        if (!AttributeRangeValidator.isInRange(_options.getFurnaceTempRange(), value)) {
-            _notifier.notify("Furnace temp range is INVALID: " + value);
-            return;
+        if (response == null) {
+            _notifier.notify("Furnace connector response is null");
+            throw new RuntimeException("Furnace connector response is null");
         }
-        System.out.println("Furnace temp OK: " + value);
-    }
 
-    private void checkExhaustTemp(Double value) {
-        if (!AttributeRangeValidator.isInRange(_options.getExhaustTempRange(), value)) {
-            _notifier.notify("Exhaust temp range is INVALID: " + value);
-            return;
+        boolean isIssued = false;
+        if (!AttributeRangeValidator.isInRange(_options.getFurnaceTempRange(), response.getFurnaceTemperature())) {
+            isIssued = true;
         }
-        System.out.println("Exhaust temp OK: " + value);
+        if (!isIssued && !AttributeRangeValidator.isInRange(_options.getExhaustTempRange(), response.getExhaustTemperature())) {
+            isIssued = true;
+        }
+
+        if (isIssued) {
+            _notifier.notify("Temperatury pieca -> " + response.toString("pl"));
+        }
+        System.out.println(" -> Monitor: " + response.toString("pl"));
     }
 }
