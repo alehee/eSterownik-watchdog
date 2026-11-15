@@ -1,19 +1,26 @@
 package alehee.esterownik;
 
-import alehee.esterownik.Services.Intefraces.IFurnaceConnector;
-import alehee.esterownik.Services.eSterownikConnector;
+import alehee.esterownik.Connectors.eSterownikConnector;
+import alehee.esterownik.Services.Intefraces.IMonitor;
+import alehee.esterownik.Services.MonitorService;
+import alehee.esterownik.Services.NtfyService;
 import alehee.esterownik.Validators.EnvValidator;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello eSterownik!");
+        System.out.println(" ===============================");
+        System.out.println(" ===== eSterownik watchdog =====");
+        System.out.println(" ===============================");
 
         if (!EnvValidator.validate()) {
             return;
         }
 
-        IFurnaceConnector connector = eSterownikConnector.getInstance();
+        IMonitor monitor = new MonitorService(
+                eSterownikConnector.getInstance(),
+                new NtfyService()
+        );
 
-        System.out.println(connector.getResponse());
+        monitor.monitor();
     }
 }

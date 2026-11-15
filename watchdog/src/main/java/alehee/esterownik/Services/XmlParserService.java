@@ -1,6 +1,6 @@
 package alehee.esterownik.Services;
 
-import alehee.esterownik.Models.Responses.eSterownikResponse;
+import alehee.esterownik.Models.FurnaceConnectorResponse;
 import alehee.esterownik.Models.eSterownikRegNode;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -13,8 +13,8 @@ import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class XmlParser {
-    public static eSterownikResponse XmlToESterownikResponse(String xml) throws Exception {
+public final class XmlParserService {
+    public static FurnaceConnectorResponse XmlToESterownikResponse(String xml) throws Exception {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         DocumentBuilder builder = factory.newDocumentBuilder();
         InputSource is = new InputSource(new StringReader(xml));
@@ -43,8 +43,8 @@ public final class XmlParser {
         return regNodes;
     }
 
-    private static eSterownikResponse parseRegNodesToResponse(List<eSterownikRegNode> nodes) throws Exception {
-        eSterownikResponse response = new eSterownikResponse();
+    private static FurnaceConnectorResponse parseRegNodesToResponse(List<eSterownikRegNode> nodes) throws Exception {
+        FurnaceConnectorResponse response = new FurnaceConnectorResponse();
 
         for (eSterownikRegNode node : nodes) {
             if (node.getTid().equals("tkot_value")) {

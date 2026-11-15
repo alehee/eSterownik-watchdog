@@ -6,6 +6,6 @@ public class NtfyService implements INotifier {
 
     @Override
     public void notify(String message) {
-        // TODO: Implement notification logic here
+        System.out.println(message);
     }
 }

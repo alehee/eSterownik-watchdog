@@ -1,7 +1,7 @@
-package alehee.esterownik.Services.Intefraces;
+package alehee.esterownik.Connectors.Interfaces;
 
-import alehee.esterownik.Models.Responses.eSterownikResponse;
+import alehee.esterownik.Models.FurnaceConnectorResponse;
 
 public interface IFurnaceConnector {
-    eSterownikResponse getResponse();
+    FurnaceConnectorResponse getResponse();
 }

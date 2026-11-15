@@ -1,15 +1,15 @@
-package alehee.esterownik.Models.Responses;
+package alehee.esterownik.Models;
 
-public class eSterownikResponse {
+public class FurnaceConnectorResponse {
     private Double furnaceTemperature;
     private Double exhaustTemperature;
 
-    public eSterownikResponse() {
+    public FurnaceConnectorResponse() {
         furnaceTemperature = null;
         exhaustTemperature = null;
     }
 
-    public eSterownikResponse(Double furnaceTemperature, Double exhaustTemperature) {
+    public FurnaceConnectorResponse(Double furnaceTemperature, Double exhaustTemperature) {
         this.furnaceTemperature = furnaceTemperature;
         this.exhaustTemperature = exhaustTemperature;
     }

@@ -16,4 +16,9 @@ public class AttributeRange {
     public Double getHigh() {
         return high;
     }
+
+    @Override
+    public String toString() {
+        return "Attribute range [low=" + low + ", high=" + high + "]";
+    }
 }
