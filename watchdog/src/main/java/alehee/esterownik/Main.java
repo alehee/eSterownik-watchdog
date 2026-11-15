@@ -14,6 +14,6 @@ public class Main {
 
         IFurnaceConnector connector = eSterownikConnector.getInstance();
 
-        System.out.println(connector.getStatus());
+        System.out.println(connector.getResponse());
     }
 }

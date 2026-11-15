@@ -1,7 +1,7 @@
 package alehee.esterownik.Services.Intefraces;
 
-import alehee.esterownik.Models.eSterownikStatus;
+import alehee.esterownik.Models.Responses.eSterownikResponse;
 
 public interface IFurnaceConnector {
-    eSterownikStatus getStatus();
+    eSterownikResponse getResponse();
 }
