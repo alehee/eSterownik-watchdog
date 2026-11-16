@@ -35,6 +35,6 @@ public class Main {
                 System.err.println("Monitor execution failed:");
                 e.printStackTrace();
             }
-        }, 0, 5, TimeUnit.MINUTES);
+        }, 0, Integer.parseInt(System.getenv("INTERVAL_MINUTES")), TimeUnit.MINUTES);
     }
 }
