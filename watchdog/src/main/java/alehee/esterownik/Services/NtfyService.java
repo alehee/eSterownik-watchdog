@@ -20,5 +20,14 @@ public class NtfyService implements INotifier {
     @Override
     public void notify(String message) {
         System.out.println(" -> NtfyService:message: " + message);
+        try {
+            publishNfty(message);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void publishNfty(String message) {
+        // TODO
     }
 }
