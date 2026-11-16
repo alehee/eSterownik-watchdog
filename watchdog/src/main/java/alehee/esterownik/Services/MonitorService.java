@@ -1,6 +1,7 @@
 package alehee.esterownik.Services;
 
 import alehee.esterownik.Enums.FurnaceStatusEnum;
+import alehee.esterownik.Enums.LanguageEnum;
 import alehee.esterownik.Models.FurnaceConnectorResponse;
 import alehee.esterownik.Models.Options.MonitorOptions;
 import alehee.esterownik.Connectors.Interfaces.IFurnaceConnector;
@@ -36,12 +37,15 @@ public class MonitorService implements IMonitor {
 
     @Override
     public void monitor() {
-        logger.info("Monitor:loop: {}", Instant.now().toString());
+        logger.info("Loop: {}", Instant.now().toString());
 
         FurnaceConnectorResponse response = _connector.getResponse();
 
         if (response == null) {
-            triggerNotification("Błąd połączenia monitora z piecem", FurnaceStatusEnum.COMMUNICATION_ERROR);
+            triggerNotification(
+                    MessageLocalizerService.getLocalFurnaceStatusMessage(FurnaceStatusEnum.COMMUNICATION_ERROR),
+                    FurnaceStatusEnum.COMMUNICATION_ERROR
+            );
             throw new RuntimeException("Furnace connector response is null");
         }
 
@@ -54,12 +58,18 @@ public class MonitorService implements IMonitor {
         }
 
         if (isIssued) {
-            triggerNotification("Temperatura pieca poza normą -> " + response.toString("pl"), FurnaceStatusEnum.VALIDATION_UNSUCCESSFUL);
+            triggerNotification(
+                    MessageLocalizerService.getLocalFurnaceStatusMessage(FurnaceStatusEnum.VALIDATION_UNSUCCESSFUL) + " " + response.toString(LanguageEnum.PL),
+                    FurnaceStatusEnum.VALIDATION_UNSUCCESSFUL
+            );
         }
         else {
-            triggerNotification("Temperatura pieca w normie -> " + response.toString("pl"), FurnaceStatusEnum.OK);
+            triggerNotification(
+                    MessageLocalizerService.getLocalFurnaceStatusMessage(FurnaceStatusEnum.OK) + " " + response.toString(LanguageEnum.PL),
+                    FurnaceStatusEnum.OK
+            );
         }
-        logger.info("Monitor: {}", response.toString("pl"));
+        logger.info("Response: {}", response.toString(LanguageEnum.PL));
     }
 
     private void triggerNotification(String message, FurnaceStatusEnum statusEnum) {

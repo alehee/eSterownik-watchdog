@@ -1,5 +1,7 @@
 package alehee.esterownik.Models;
 
+import alehee.esterownik.Enums.LanguageEnum;
+
 public class FurnaceConnectorResponse {
     private Double furnaceTemperature;
     private Double exhaustTemperature;
@@ -30,13 +32,8 @@ public class FurnaceConnectorResponse {
         this.exhaustTemperature = exhaustTemperature;
     }
 
-    @Override
-    public String toString() {
-        return "furnaceTemperature=" + furnaceTemperature + ", exhaustTemperature=" + exhaustTemperature;
-    }
-
-    public String toString(String languageCode) {
-        if (languageCode.equals("pl")) {
+    public String toString(LanguageEnum languageEnum) {
+        if (languageEnum.equals(LanguageEnum.PL)) {
             return "Kocioł:"+furnaceTemperature+"°C, Spaliny:"+exhaustTemperature+"°C";
         }
         return "Furnace:"+furnaceTemperature+"°C, Exhaust:"+exhaustTemperature+"°C";

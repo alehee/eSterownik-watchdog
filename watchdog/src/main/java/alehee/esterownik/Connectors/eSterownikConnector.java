@@ -25,7 +25,7 @@ public final class eSterownikConnector implements IFurnaceConnector {
                 System.getenv("FURNACE_PASSWORD")
         );
 
-        logger.info("eSterownikConnector:IpConfig: {}", _options.getIpAddress());
+        logger.info("IpConfig: {}", _options.getIpAddress());
     }
 
     public static eSterownikConnector getInstance() {
@@ -50,7 +50,7 @@ public final class eSterownikConnector implements IFurnaceConnector {
         try (Response response = CLIENT.newCall(request).execute()) {
             return XmlParserService.XmlToESterownikResponse(response.body().string());
         } catch (Exception e) {
-            logger.error("eSterownikConnector: getResponse failed", e);
+            logger.error("getResponse failed", e);
             return null;
         }
     }

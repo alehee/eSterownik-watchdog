@@ -18,20 +18,20 @@ public class NtfyService implements INotifier {
 
         if (topic == null || topic.trim().isEmpty()) {
             this.topic = null;
-            logger.warn("NtfyService: NTFY_TOPIC is not set. Skipping NTFY_SERVICE.");
+            logger.warn("NTFY_TOPIC is not set. Skipping NTFY_SERVICE.");
         }
         else {
-            logger.info("NtfyService: NTFY_TOPIC is set to {}", topic);
+            logger.info("NTFY_TOPIC is set to {}", topic);
         }
     }
 
     @Override
     public void notify(String message) {
-        logger.info("NtfyService:message: {}", message);
+        logger.info("Message: {}", message);
         try {
-            publishNfty(message);
+            //publishNfty(message);
         } catch (Exception e) {
-            logger.error("NtfyService: NTFY_SERVICE publish failed", e);
+            logger.error("NTFY_SERVICE publish failed", e);
         }
     }
 

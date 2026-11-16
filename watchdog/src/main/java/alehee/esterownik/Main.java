@@ -2,6 +2,7 @@ package alehee.esterownik;
 
 import alehee.esterownik.Connectors.eSterownikConnector;
 import alehee.esterownik.Services.Intefraces.IMonitor;
+import alehee.esterownik.Services.MessageLocalizerService;
 import alehee.esterownik.Services.MonitorService;
 import alehee.esterownik.Services.NtfyService;
 import alehee.esterownik.Validators.EnvValidator;
@@ -24,6 +25,8 @@ public class Main {
             return;
         }
 
+        MessageLocalizerService.loadLanguage();
+
         IMonitor monitor = new MonitorService(
                 eSterownikConnector.getInstance(),
                 new NtfyService()
@@ -36,7 +39,7 @@ public class Main {
             try {
                 monitor.monitor();
             } catch (Exception e) {
-                logger.error("Main: monitor failed", e);
+                logger.error("monitor failed", e);
             }
         }, 0, Integer.parseInt(System.getenv("INTERVAL_MINUTES")), TimeUnit.MINUTES);
     }

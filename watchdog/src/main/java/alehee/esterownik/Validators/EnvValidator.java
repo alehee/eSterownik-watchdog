@@ -12,6 +12,7 @@ public final class EnvValidator {
     // Triplet: var_name, type, is_required
     private static final List<Triplet<String, Class<?>, Boolean>> envVars = List.of(
             Triplet.with("INTERVAL_MINUTES", Integer.class, true),
+            Triplet.with("LANGUAGE", String.class, false),
 
             Triplet.with("FURNACE_IP", String.class, true),
             Triplet.with("FURNACE_USERNAME", String.class, true),
