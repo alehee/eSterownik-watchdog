@@ -82,7 +82,10 @@ public class MonitorService implements IMonitor {
             return;
         }
 
-        _notifier.notify(message);
+        if (!(lastStatus == null && statusEnum.equals(FurnaceStatusEnum.OK))) {
+            _notifier.notify(message);
+        }
+
         _cache.putEntry(CACHE_STATUS_KEY, statusEnum.toString());
     }
 }
