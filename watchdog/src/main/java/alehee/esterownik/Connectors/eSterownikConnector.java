@@ -8,9 +8,12 @@ import okhttp3.Credentials;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 public final class eSterownikConnector implements IFurnaceConnector {
+    private static final Logger logger = LoggerFactory.getLogger(eSterownikConnector.class);
     private static final OkHttpClient CLIENT = new OkHttpClient();
     private static eSterownikConnector _instance;
     private eSterownikOptions _options;
@@ -22,7 +25,7 @@ public final class eSterownikConnector implements IFurnaceConnector {
                 System.getenv("FURNACE_PASSWORD")
         );
 
-        System.out.println(" -> eSterownikConnector:IpConfig: " + _options.getIpAddress());
+        logger.info("eSterownikConnector:IpConfig: {}", _options.getIpAddress());
     }
 
     public static eSterownikConnector getInstance() {
@@ -47,8 +50,7 @@ public final class eSterownikConnector implements IFurnaceConnector {
         try (Response response = CLIENT.newCall(request).execute()) {
             return XmlParserService.XmlToESterownikResponse(response.body().string());
         } catch (Exception e) {
-            // TODO add proper logging
-            e.printStackTrace();
+            logger.error("eSterownikConnector: getResponse failed", e);
             return null;
         }
     }

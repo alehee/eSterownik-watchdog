@@ -5,16 +5,20 @@ import alehee.esterownik.Services.Intefraces.IMonitor;
 import alehee.esterownik.Services.MonitorService;
 import alehee.esterownik.Services.NtfyService;
 import alehee.esterownik.Validators.EnvValidator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class Main {
+    private static final Logger logger = LoggerFactory.getLogger(Main.class);
+
     public static void main(String[] args) {
-        System.out.println(" ===============================");
-        System.out.println(" ===== eSterownik watchdog =====");
-        System.out.println(" ===============================");
+        logger.info(" ===============================");
+        logger.info(" ===== eSterownik watchdog =====");
+        logger.info(" ===============================");
 
         if (!EnvValidator.validate()) {
             return;
@@ -32,8 +36,7 @@ public class Main {
             try {
                 monitor.monitor();
             } catch (Exception e) {
-                System.err.println("Monitor execution failed:");
-                e.printStackTrace();
+                logger.error("Main: monitor failed", e);
             }
         }, 0, Integer.parseInt(System.getenv("INTERVAL_MINUTES")), TimeUnit.MINUTES);
     }

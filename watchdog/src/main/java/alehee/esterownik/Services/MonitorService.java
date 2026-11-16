@@ -8,10 +8,14 @@ import alehee.esterownik.Services.Intefraces.ICache;
 import alehee.esterownik.Services.Intefraces.IMonitor;
 import alehee.esterownik.Services.Intefraces.INotifier;
 import alehee.esterownik.Validators.AttributeRangeValidator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 
 public class MonitorService implements IMonitor {
+    private final static Logger logger = LoggerFactory.getLogger(MonitorService.class);
+
     private final IFurnaceConnector _connector;
     private final INotifier _notifier;
 
@@ -32,7 +36,7 @@ public class MonitorService implements IMonitor {
 
     @Override
     public void monitor() {
-        System.out.println(" -> Monitor:start: " + Instant.now().toString());
+        logger.info("Monitor:loop: {}", Instant.now().toString());
 
         FurnaceConnectorResponse response = _connector.getResponse();
 
@@ -55,7 +59,7 @@ public class MonitorService implements IMonitor {
         else {
             triggerNotification("Temperatura pieca w normie -> " + response.toString("pl"), FurnaceStatusEnum.OK);
         }
-        System.out.println(" -> Monitor: " + response.toString("pl"));
+        logger.info("Monitor: {}", response.toString("pl"));
     }
 
     private void triggerNotification(String message, FurnaceStatusEnum statusEnum) {

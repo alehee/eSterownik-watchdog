@@ -2,8 +2,11 @@ package alehee.esterownik.Models.Options;
 
 import alehee.esterownik.Models.Helpers.AttributeRange;
 import alehee.esterownik.Validators.DoubleValidator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class MonitorOptions {
+    private final static Logger logger = LoggerFactory.getLogger(MonitorOptions.class);
     private AttributeRange exhaustTempRange;
     private AttributeRange furnaceTempRange;
 
@@ -16,14 +19,14 @@ public class MonitorOptions {
         Double low = DoubleValidator.TryParse(System.getenv("FURNACE_TEMP_LOW"));
         Double high = DoubleValidator.TryParse(System.getenv("FURNACE_TEMP_HIGH"));
         this.furnaceTempRange = new AttributeRange(low, high);
-        System.out.println(" -> MonitorOptions:FurnaceTempRange: " +  this.furnaceTempRange);
+        logger.info("MonitorOptions:FurnaceTempRange: {}", this.furnaceTempRange);
     }
 
     public void loadExhaustTempRange() {
         Double low = DoubleValidator.TryParse(System.getenv("FURNACE_EXHAUST_TEMP_LOW"));
         Double high = DoubleValidator.TryParse(System.getenv("FURNACE_EXHAUST_TEMP_HIGH"));
         this.exhaustTempRange = new AttributeRange(low, high);
-        System.out.println(" -> MonitorOptions:ExhaustTempRange: " +  this.exhaustTempRange);
+        logger.info("MonitorOptions:ExhaustTempRange: {}", this.exhaustTempRange);
     }
 
     public AttributeRange getExhaustTempRange() {

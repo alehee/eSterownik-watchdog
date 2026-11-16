@@ -3,10 +3,13 @@ package alehee.esterownik.Validators;
 import java.util.List;
 
 import org.javatuples.Triplet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class EnvValidator {
+    private static final Logger logger = LoggerFactory.getLogger(EnvValidator.class);
 
-    // Triplet: var name, type, is required
+    // Triplet: var_name, type, is_required
     private static final List<Triplet<String, Class<?>, Boolean>> envVars = List.of(
             Triplet.with("INTERVAL_MINUTES", Integer.class, true),
 
@@ -36,13 +39,13 @@ public final class EnvValidator {
             }
 
             if (envVar.getValue2() && (value == null || value.isBlank())) {
-                System.out.println(name + " is not set");
+                logger.warn("{} is not set",  name);
                 valid = false;
                 continue;
             }
 
             if (!isOfType(value, type)) {
-                System.out.println(name + " is not a valid " + type.getSimpleName() + ": " + value);
+                logger.warn("{} is not a valid {}: {}", name, type.getSimpleName(), value);
                 valid = false;
             }
         }
