@@ -1,8 +1,10 @@
 package alehee.esterownik.Services;
 
 import alehee.esterownik.Services.Intefraces.INotifier;
+import okhttp3.*;
 
 public class NtfyService implements INotifier {
+    private static final OkHttpClient CLIENT = new OkHttpClient();
     private String topic;
 
     public NtfyService() {
@@ -28,6 +30,18 @@ public class NtfyService implements INotifier {
     }
 
     private void publishNfty(String message) {
-        // TODO
+        RequestBody body = RequestBody.create(message, MediaType.parse("text/plain"));
+
+        Request request = new Request.Builder()
+                .url("https://ntfy.sh/" + topic)
+                .method("POST", body)
+                .header("Content-Type", "text/plain")
+                .build();
+
+        try (Response response = CLIENT.newCall(request).execute()) {
+            return;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
