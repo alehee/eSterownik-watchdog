@@ -21,6 +21,8 @@ public class Main {
         logger.info(" ===== eSterownik watchdog =====");
         logger.info(" ===============================");
 
+        Env.loadDotenv();
+
         if (!EnvValidator.validate()) {
             return;
         }
@@ -41,6 +43,6 @@ public class Main {
             } catch (Exception e) {
                 logger.error("monitor failed", e);
             }
-        }, 0, Integer.parseInt(System.getenv("INTERVAL_MINUTES")), TimeUnit.MINUTES);
+        }, 0, Integer.parseInt(Env.dotenv.get("INTERVAL_MINUTES")), TimeUnit.MINUTES);
     }
 }

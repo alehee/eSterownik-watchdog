@@ -1,5 +1,6 @@
 package alehee.esterownik.Services;
 
+import alehee.esterownik.Env;
 import alehee.esterownik.Services.Intefraces.INotifier;
 import okhttp3.*;
 import org.slf4j.Logger;
@@ -14,7 +15,7 @@ public class NtfyService implements INotifier {
     private String topic;
 
     public NtfyService() {
-        this.topic = System.getenv("NTFY_TOPIC");
+        this.topic = Env.dotenv.get("NTFY_TOPIC");
 
         if (topic == null || topic.trim().isEmpty()) {
             this.topic = null;

@@ -1,5 +1,6 @@
 package alehee.esterownik.Connectors;
 
+import alehee.esterownik.Env;
 import alehee.esterownik.Models.Options.eSterownikOptions;
 import alehee.esterownik.Models.FurnaceConnectorResponse;
 import alehee.esterownik.Connectors.Interfaces.IFurnaceConnector;
@@ -20,9 +21,9 @@ public final class eSterownikConnector implements IFurnaceConnector {
 
     private eSterownikConnector() {
         _options = new eSterownikOptions(
-                System.getenv("FURNACE_IP"),
-                System.getenv("FURNACE_USERNAME"),
-                System.getenv("FURNACE_PASSWORD")
+                Env.dotenv.get("FURNACE_IP"),
+                Env.dotenv.get("FURNACE_USERNAME"),
+                Env.dotenv.get("FURNACE_PASSWORD")
         );
 
         logger.info("IpConfig: {}", _options.getIpAddress());

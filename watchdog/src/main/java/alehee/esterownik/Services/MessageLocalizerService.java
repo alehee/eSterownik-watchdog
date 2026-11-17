@@ -2,6 +2,7 @@ package alehee.esterownik.Services;
 
 import alehee.esterownik.Enums.FurnaceStatusEnum;
 import alehee.esterownik.Enums.LanguageEnum;
+import alehee.esterownik.Env;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,7 +12,7 @@ public class MessageLocalizerService {
     private static LanguageEnum LANGUAGE = LanguageEnum.EN;
 
     public static void loadLanguage() {
-        String envLanguage = System.getenv().getOrDefault("LANGUAGE", "EN");
+        String envLanguage = Env.dotenv.get("LANGUAGE", "EN");
         try {
             LANGUAGE = LanguageEnum.valueOf(envLanguage);
             logger.info("LANGUAGE set to {}", LANGUAGE);

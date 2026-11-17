@@ -2,6 +2,7 @@ package alehee.esterownik.Validators;
 
 import java.util.List;
 
+import alehee.esterownik.Env;
 import org.javatuples.Triplet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,7 +33,7 @@ public final class EnvValidator {
         for (Triplet<String, Class<?>, Boolean> envVar : envVars) {
             String name = envVar.getValue0();
             Class<?> type = envVar.getValue1();
-            String value = System.getenv(name);
+            String value = Env.dotenv.get(name);
 
             // Not required and empty
             if (!envVar.getValue2() && (value == null || value.isBlank())) {
