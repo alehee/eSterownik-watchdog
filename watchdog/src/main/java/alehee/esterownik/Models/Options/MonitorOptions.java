@@ -10,10 +10,12 @@ public class MonitorOptions {
     private final static Logger logger = LoggerFactory.getLogger(MonitorOptions.class);
     private AttributeRange exhaustTempRange;
     private AttributeRange furnaceTempRange;
+    private Boolean notifyHeartbeatEnabled;
 
     public MonitorOptions() {
         this.exhaustTempRange = new AttributeRange(null, null);
         this.furnaceTempRange = new AttributeRange(null, null);
+        this.notifyHeartbeatEnabled = Boolean.valueOf(Env.dotenv.get("NOTIFY_HEARTBEAT_ENABLED", "false"));
     }
 
     public void loadFurnaceTempRange() {
@@ -36,5 +38,9 @@ public class MonitorOptions {
 
     public AttributeRange getFurnaceTempRange() {
         return furnaceTempRange;
+    }
+
+    public Boolean getNotifyHeartbeatEnabled() {
+        return notifyHeartbeatEnabled;
     }
 }

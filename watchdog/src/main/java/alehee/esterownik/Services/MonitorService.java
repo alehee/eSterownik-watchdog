@@ -49,6 +49,7 @@ public class MonitorService implements IMonitor {
             throw new RuntimeException("Furnace connector response is null");
         }
 
+        String heartbeat = response.toString(LanguageEnum.PL);
         boolean isIssued = false;
         if (!AttributeRangeValidator.isInRange(_options.getFurnaceTempRange(), response.getFurnaceTemperature())) {
             isIssued = true;
@@ -59,17 +60,21 @@ public class MonitorService implements IMonitor {
 
         if (isIssued) {
             triggerNotification(
-                    MessageLocalizerService.getLocalFurnaceStatusMessage(FurnaceStatusEnum.VALIDATION_UNSUCCESSFUL) + " " + response.toString(LanguageEnum.PL),
+                    MessageLocalizerService.getLocalFurnaceStatusMessage(FurnaceStatusEnum.VALIDATION_UNSUCCESSFUL) + " " + heartbeat,
                     FurnaceStatusEnum.VALIDATION_UNSUCCESSFUL
             );
         }
         else {
             triggerNotification(
-                    MessageLocalizerService.getLocalFurnaceStatusMessage(FurnaceStatusEnum.OK) + " " + response.toString(LanguageEnum.PL),
+                    MessageLocalizerService.getLocalFurnaceStatusMessage(FurnaceStatusEnum.OK) + " " + heartbeat,
                     FurnaceStatusEnum.OK
             );
         }
-        logger.info("Response: {}", response.toString(LanguageEnum.PL));
+
+        logger.info("Response: {}", heartbeat);
+        if (_options.getNotifyHeartbeatEnabled()) {
+            _notifier.notify(heartbeat);
+        }
     }
 
     private void triggerNotification(String message, FurnaceStatusEnum statusEnum) {
