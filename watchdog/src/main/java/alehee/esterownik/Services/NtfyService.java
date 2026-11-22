@@ -30,7 +30,7 @@ public class NtfyService implements INotifier {
     public void notify(String message) {
         logger.info("Message: {}", message);
         try {
-            //publishNfty(message);
+            publishNfty(message);
         } catch (Exception e) {
             logger.error("NTFY_SERVICE publish failed", e);
         }
