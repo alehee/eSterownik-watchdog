@@ -4,6 +4,10 @@ eSterownik Watchdog to worker/aplikacja monitorująca pracę kotła obsługiwane
 
 Gdy stan kotła się zmieni lub wystąpi problem z komunikacją, aplikacja może wysłać powiadomienie przez dedykowany serwis. W aktualnej wersji projektu wykorzystuję: [ntfy.sh](https://ntfy.sh/).
 
+## English Overview
+
+eSterownik Watchdog is a Java background worker for boilers connected to an eSterownik/eCoal controller. It periodically reads the boiler and exhaust temperatures, compares them with configured limits, and sends ntfy.sh notifications when a temperature range is exceeded or communication with the controller fails. It can run continuously on a PC or home server and optionally sends a heartbeat reading after every check.
+
 ## Wymagania
 
 - Java JDK 25
